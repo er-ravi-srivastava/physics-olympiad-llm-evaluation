@@ -2,7 +2,17 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+
+import matplotlib
+
+if not os.environ.get("DISPLAY") and matplotlib.get_backend().lower() not in (
+    "agg",
+    "inline",
+    "module://matplotlib_inline.backend_inline",
+):
+    matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -230,7 +240,8 @@ def plot_error_taxonomy(scores_df: pd.DataFrame, out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     records = []
     for _, row in scores_df.iterrows():
-        flags_raw = str(row.get("error_flags_str", ""))
+        raw_val = row.get("error_flags_str", "")
+        flags_raw = "" if pd.isna(raw_val) else str(raw_val)
         if not flags_raw:
             continue
         for flag in flags_raw.split(";"):

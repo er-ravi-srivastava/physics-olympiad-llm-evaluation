@@ -59,6 +59,8 @@ physics-olympiad-llm-evaluation/
 │   └── cli.py                          # CLI entry point
 ├── scripts/
 │   └── reproduce_all.py                # Single-command end-to-end reproduction script
+├── notebooks/
+│   └── kaggle_reproduction.ipynb       # Ready-to-import Kaggle notebook (GitHub -> Kaggle)
 └── tests/                              # Pytest unit & integration tests
 ```
 
@@ -117,6 +119,13 @@ This generates:
 ```bash
 pytest
 ```
+
+### 4. Run on Kaggle (1-Click Import)
+
+1. Open [Kaggle Notebooks](https://www.kaggle.com/code) → **New Notebook**.
+2. Choose **File → Import Notebook → GitHub** and select `er-ravi-srivastava/physics-olympiad-llm-evaluation` → `notebooks/kaggle_reproduction.ipynb`.
+3. In **Notebook Options**, enable **Internet → On** (CPU-only is sufficient; no GPU required).
+4. Click **Run All** (or **Save Version → Save & Run All**). The notebook installs `pypdf`, runs `pytest`, executes `scripts/reproduce_all.py`, displays all figures/tables inline, and packages outputs into `/kaggle/working/kaggle_outputs.zip`.
 
 ---
 
