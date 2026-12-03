@@ -87,7 +87,7 @@ def plot_exam_distributions(
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return out_path
 
@@ -154,7 +154,7 @@ def plot_problem_boxplots(scores_df: pd.DataFrame, out_path: Path) -> Path:
         ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return out_path
 
@@ -194,7 +194,7 @@ def plot_cohens_d_heatmap(pairwise_df: pd.DataFrame, out_path: Path) -> Path:
     ax.set_title("Pairwise Effect Sizes (Cohen's d) on Simulated Exam Scores", fontsize=11.5)
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04, label="Cohen's d")
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return out_path
 
@@ -230,7 +230,7 @@ def plot_temporal_variability(scores_df: pd.DataFrame, out_path: Path) -> Path:
         ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return out_path
 
@@ -278,6 +278,6 @@ def plot_error_taxonomy(scores_df: pd.DataFrame, out_path: Path) -> Path:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return out_path

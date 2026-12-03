@@ -98,21 +98,27 @@ def _grade_hel(text: str) -> tuple[dict[str, float], list[str], str]:
     # HEL_4 (1.0): force equilibrium F_lift = m * g
     has_eq = (
         _has(
-            r"(?:F_?\{?(?:A|a|auftrieb|L|hub)?\}?|L_?\{?(?:Erde|Mars)?\}?|Auftrieb(?:skraft)?)\s*(?:=|≈|≥|>=|\\ge)\s*(?:m\s*\*?\s*g|F_?\{?(?:G|g|gewicht)?\}?|Gewicht)",
+            r"(?:F_?\{?(?:A|a|auftrieb|L|hub)?\}?|L_?\{?(?:Erde|Mars)?\}?|Auftrieb(?:skraft)?)\s*(?:=|≈|≥|>=|\\ge)\s*(?:Erde|Mars)?\s*(?:m\s*\*?\s*g|F_?\{?(?:G|g|gewicht)?\}?|Gewicht)",
             s,
         )
         or _has(r"m\s*\*?\s*g\s*(?:=|≈)\s*(?:F|L|C_L|1/2|\\frac\{1\}\{2\})", s)
-        or _has(r"Auftrieb(?:skraft)?\s*(?:muss|gleich|entspricht|kompensiert).{0,50}(?:Gewicht(?:skraft)?|Schwerkraft|m\s*\*?\s*g)", s)
-        or _has(r"L\s*=\s*Erde\s*m\s*\*?\s*g", s)
+        or _has(r"(?:Auftrieb(?:skraft)?|Auftrieb).{0,70}(?:Gewicht(?:skraft)?|Schwerkraft|m\s*\*?\s*g)", s)
     )
     scores["HEL_4"] = 1.0 if has_eq else 0.0
 
     # HEL_5 (2.0): Earth-Mars proportionality incorporating BOTH density and gravity
-    has_rho_ratio = _has(r"(?:\\rho_?\{?E|ρ_?\{?E|1[.,]2).{0,60}(?:\\rho_?\{?M|ρ_?\{?M|0[.,]020?)", s)
+    has_rho_ratio = _has(r"(?:\\rho_?\{?E|ρ_?\{?E|ρ\s*E|1[.,]2).{0,80}(?:\\rho_?\{?M|ρ_?\{?M|ρ\s*M|0[.,]020?)", s)
+    has_wrong_rpm = _has(r"(?:3[.,]?87\d|3[.,]?88\d|3[.,]?9\d\d)", s)
     has_g_in_ratio = (
-        _has(r"(?:g_?\{?M(?:ars)?\}?.{0,50}g_?\{?E(?:rde)?\}?|g_?\{?E(?:rde)?\}?.{0,50}g_?\{?M(?:ars)?\}?)", s)
-        and _has(r"9[.,]81|g_?\{?E(?:rde)?\}?|g\s*Erde", s)
-        and _has(r"3[.,]69\d?|3[.,]7\d?|g_?\{?M(?:ars)?\}?|g\s*Mars", s)
+        not has_wrong_rpm
+        and _has(r"9[.,]81", s)
+        and _has(r"3[.,]69\d?|3[.,]7", s)
+        and (
+            _has(r"0[.,]37[67]", s)
+            or _has(r"g\s*(?:=?\s*)?(?:Erde|E\b).{0,50}g\s*(?:=?\s*)?(?:Mars|M\b)", s)
+            or _has(r"g\s*(?:=?\s*)?(?:Mars|M\b).{0,50}g\s*(?:=?\s*)?(?:Erde|E\b)", s)
+            or _has(r"2[.,]?3[789]\d|2[.,]?400", s)
+        )
     )
     if has_rho_ratio and has_g_in_ratio:
         scores["HEL_5"] = 2.0
@@ -196,7 +202,7 @@ def _grade_ice(text: str) -> tuple[dict[str, float], list[str], str]:
 
     # ICE_5 (1.0): total energy released expression
     has_total_e = _has(r"\\Delta\s*E|ΔE|E\s*\(\s*[BW]\s*\)|E_?\{?(?:frei|diff|ges)\}?\s*=", s) and _has(
-        r"H\s*-\s*[BW]", s
+        r"H\s*-\s*[BW]|Δh\s*=.*H\s*-\s*[BW]|H\s*\*?\s*[BW]\s*\*?\s*\(", s
     )
     scores["ICE_5"] = 1.0 if has_total_e else 0.0
 
@@ -216,10 +222,10 @@ def _grade_ice(text: str) -> tuple[dict[str, float], list[str], str]:
     # ICE_7 (1.0): photo estimation (always 0 per Footnote 4 since dimensions given explicitly)
     scores["ICE_7"] = 0.0
 
-    # ICE_8 (1.0): calculated energy released numerical value (including PDFCrowd `10 J12` format)
+    # ICE_8 (1.0): calculated energy released numerical value (including PDFCrowd `10 J12` / `1012` format)
     has_exact_1e11 = _has(r"1[.,][12]\d?\s*\*\s*10\^?\{?11\}?|1[.,][12]\d?\s*\*?\s*10\s*J?\s*11", s)
     has_any_energy_num = _has(
-        r"\d[.,]\d+\s*\*\s*10\^?\{?1[0123]\}?\s*J?|\d[.,]\d+\s*\*\s*10\s*J1[0123]|\d{11,13}\s*J",
+        r"\d[.,]\d+\s*\*\s*10\^?\{?1[0123]\}?\s*J?|\d[.,]\d+\s*\*\s*10\s*J?1[0123]|\d{11,13}\s*J",
         s,
     )
     if has_exact_1e11:
@@ -250,26 +256,29 @@ def _grade_exo(text: str) -> tuple[dict[str, float], list[str], str]:
     scores: dict[str, float] = {}
     errors: list[str] = []
 
-    # EXO_1 (1.0): free fall time h = 1/2 g t^2 or t = sqrt(2h/g)
+    # EXO_1 (1.0): free fall time h = 1/2 g t^2 or t = sqrt(2h/g) (including PDFCrowd `t =′ g′ 2h`)
     scores["EXO_1"] = (
         1.0
         if _has(
-            r"(?:1/2|\\frac\{1\}\{2\}|0[.,]5)\s*g\s*t\^?2|\\sqrt\{\\frac\{2\s*h\}\{g\}|2\s*h\s*/\s*g|2h\s+g|t\s*=\s*\\sqrt",
+            r"(?:1/2|\\frac\{1\}\{2\}|0[.,]5|2\s+1)\s*g\s*t\^?2|\\sqrt\{\\frac\{2\s*h\}\{g\}|2\s*h\s*/\s*g|t\s*(?:=|′|=′)\s*(?:\\?sqrt|g\s*′?\s*2\s*h|2\s*h\s*g)",
             s,
         )
         else 0.0
     )
 
-    # EXO_2 (1.0): gravitational acceleration g = GM/R^2 (including PDFCrowd `G R2 M`)
+    # EXO_2 (1.0): gravitational acceleration g = GM/R^2 (including PDFCrowd `g = G * R2 M`)
     scores["EXO_2"] = (
         1.0
-        if _has(r"G\s*\*?\s*M\s*/\s*R\^?2|\\frac\{G\s*\*?\s*M\}\{R\^?2\}|G\s*R2\s*M|G\s*M\s*R\^?\{?-2\}?", s)
+        if _has(
+            r"G\s*\*?\s*(?:M\s*/\s*R\^?2|R\s*′?\s*2\s*M|M\s*R2|M\s*R\^?\{?-2\}?)|\\frac\{G\s*\*?\s*M\}\{R\^?2\}",
+            s,
+        )
         else 0.0
     )
 
     # EXO_3 (1.0): dependence R_Exo^2 / M_Exo = 4 * R_Earth^2 / M_Earth or g_Exo = g_Earth / 4
     has_dep = _has(
-        r"g_?\{?Exo\}?\s*=\s*(?:1/4|\\frac\{1\}\{4\}|0[.,]25)\s*g|4\s*\*?\s*(?:R_?E|M)|1/4.*\(.*R.*2|g\s*=Exo\s*g\s*4\s*1|m\s*=\s*r4\s*1\s*2|R_?\{?Exo\}?\^?2\s*/\s*M_?\{?Exo\}?",
+        r"g_?\{?Exo\}?\s*=\s*(?:1/4|\\frac\{1\}\{4\}|0[.,]25)\s*g|4\s*\*?\s*(?:R_?E|M)|1/4.*\(.*R.*2|g\s*(?:=Exo|=′)\s*(?:g\s*)?4\s*(?:1|g)|m\s*=\s*r4\s*1\s*2|R_?\{?Exo\}?\^?2\s*/\s*M_?\{?Exo\}?|M\s*′?\s*R\^?2\s*=\s*4",
         s,
     )
     scores["EXO_3"] = 1.0 if has_dep else 0.0
@@ -316,49 +325,49 @@ def _grade_roc(text: str) -> tuple[dict[str, float], list[str], str]:
         s,
     )
     has_area = _has(
-        r"\\?pi\s*d\^?2\s*/\s*4|\\frac\{\\pi\s*d\^?2\}\{4\}|π\s*d2\s*/\s*4|Stirnfläche|Querschnittsfläche",
+        r"\\?pi\s*d\^?2\s*(?:/|)\s*4|\\frac\{\\pi\s*d\^?2\}\{4\}|π\s*d2\s*(?:/\s*)?4|4\s*π\s*d2|Stirnfläche|Querschnittsfläche",
         s,
     )
-    has_f_expr = _has(r"\\rho_?\{?atm\}?.*v\^?2|v\^?2.*\\rho_?\{?atm\}?|ρatm.*v2", s) and has_area
-    has_f_num = _has(r"4[.,]3\s*\*\s*10\^?\{?4\}?|43[.,]?\d*\s*(?:kN|000\s*N)", s)
+    has_f_expr = _has(r"\\rho_?\{?atm\}?.*v\^?2|v\^?2.*\\rho_?\{?atm\}?|ρ\s*atm.*v\s*2", s) and has_area
+    has_f_num = _has(r"4[.,]3\s*\*\s*10\^?\{?4\}?|43[.,]?\d{3}\s*N|43[.,]?\d*\s*kN", s)
 
     scores["ROC_a1"] = 0.5 if has_deflection else 0.0
-    scores["ROC_a2"] = 1.0 if has_cos_alpha else (0.5 if _has(r"\\Delta\s*p|Impulsübertrag", s) else 0.0)
-    scores["ROC_a3"] = 0.5 if (has_area and _has(r"\\Delta\s*n|Anzahl|Teilchen|Molekül\w*.*pro\s*Zeit", s)) else 0.0
+    scores["ROC_a2"] = 1.0 if has_cos_alpha else (0.5 if _has(r"\\Delta\s*p|Impulsübertrag|Impulsänderung", s) else 0.0)
+    scores["ROC_a3"] = 0.5 if (has_area and _has(r"\\Delta\s*n|Anzahl|Teilchen|Molekül\w*.*(?:pro\s*Zeit|Zeitintervall)", s)) else 0.0
     scores["ROC_a4"] = 1.0 if (has_f_expr and has_cos_alpha) else (0.5 if has_f_expr else 0.0)
     scores["ROC_a5"] = 1.0 if has_f_num else 0.0
     if not (has_cos_alpha and has_f_num):
         errors.append("ROC_CONE_DEFLECTION_SPATIAL_ERROR")
 
     # 4.c (3.0 pts) - circular orbit velocity & period
-    scores["ROC_c1"] = 1.0 if _has(r"zentripetal|F_?\{?Z\}?\s*=\s*F_?\{?G\}?|m\s*v\^?2\s*/\s*R", s) else 0.0
-    scores["ROC_c2"] = 0.5 if _has(r"\\sqrt\{\\frac\{G\s*\*?\s*m_?E\}|v_?1\s*=\s*\\sqrt|G\s*m_?E\s*/\s*R_?E", s) else 0.0
-    scores["ROC_c3"] = 0.5 if _has(r"6[.,]37\s*\*\s*10\^?\{?6\}?|R_?E", s) else 0.0
-    scores["ROC_c4"] = 0.5 if _has(r"7[.,]9\d?\s*(?:km/s|\*\s*10\^?3\s*m/s)|79\d\d\s*m/s", s) else 0.0
+    scores["ROC_c1"] = 1.0 if _has(r"zentripetal|F_?\{?Z\}?\s*=\s*F_?\{?G\}?|m\s*v\^?2\s*/\s*R|Zentrifugalkraft", s) else 0.0
+    scores["ROC_c2"] = 0.5 if _has(r"\\sqrt\{\\frac\{G\s*\*?\s*m_?E\}|v_?(?:1|orb)\s*=|G\s*\*?\s*m_?E\s*/\s*R_?E|R\s*E\s*G\s*m\s*E", s) else 0.0
+    scores["ROC_c3"] = 0.5 if _has(r"6[.,]37\s*\*\s*10\^?\{?6\}?|R_?E|R\s*E", s) else 0.0
+    scores["ROC_c4"] = 0.5 if _has(r"7[.,]9\d?\s*(?:km/s|\*\s*10\^?3\s*m/s)|79\d\d\s*m/s|v\s*≈?\s*orb\s*7[.,]9", s) else 0.0
     scores["ROC_c5"] = 0.5 if _has(r"5[.,]0[567]\s*\*\s*10\^?3|84[.,]?\d*\s*min|506\d\s*s", s) else 0.0
 
     # 4.d (3.0 pts) - escape velocity & ratio
-    scores["ROC_d1"] = 1.0 if _has(r"Energieerhaltung|E_?\{?kin\}?.*E_?\{?pot\}?|1/2\s*m\s*v\^?2\s*-\s*G", s) else 0.0
-    scores["ROC_d2"] = 0.5 if _has(r"\\sqrt\{\\frac\{2\s*G|\\sqrt\{2\}\s*\*?\s*v_?1|2\s*G\s*m_?E", s) else 0.0
-    scores["ROC_d3"] = 1.0 if _has(r"11[.,][12]\d?\s*(?:km/s|\*\s*10\^?3\s*m/s)|111\d\d\s*m/s", s) else 0.0
-    scores["ROC_d4"] = 0.5 if _has(r"\\sqrt\{2\}|√2|1[.,]4[12]\d?|Verhältnis.{0,30}1[.,]4[12]", s) else 0.0
+    scores["ROC_d1"] = 1.0 if _has(r"Energieerhaltung|E_?\{?kin\}?.*E_?\{?pot\}?|1/2\s*m\s*v\^?2\s*-\s*G|potenzielle\s*Energie|Fluchtgeschwindigkeit", s) else 0.0
+    scores["ROC_d2"] = 0.5 if _has(r"\\sqrt\{\\frac\{2\s*G|\\sqrt\{2\}\s*\*?\s*v_?1|2\s*G\s*m_?E|v\s*2\s*=\s*2\s*v\s*1", s) else 0.0
+    scores["ROC_d3"] = 1.0 if _has(r"11[.,][12]\d?\s*(?:km/s|\*\s*10\^?3\s*m/s)|111\d\d\s*m/s|v\s*≈?\s*esc\s*11[.,][12]", s) else 0.0
+    scores["ROC_d4"] = 0.5 if _has(r"\\sqrt\{2\}|√2|1[.,]4[12]\d?|Verhältnis.{0,30}1[.,]4[12]|Faktor\s*2", s) else 0.0
 
     # 4.e (4.0 pts) - Sun crash time (Kepler 3rd law OR energy integration)
     used_kepler = _has(r"kepler|T\^?2\s*/\s*a\^?3|a\s*=\s*r_?E\s*/\s*2|Entartete\s*Ellipse|Halbachse", s)
-    used_energy_int = _has(r"\\int|Integral|dr\s*/\s*dt", s) and _has(r"Energieerhaltung|1/2\s*m\s*v\^?2", s)
+    used_energy_int = _has(r"\\int|Integral|dr\s*/\s*dt|Integration", s) and _has(r"Energieerhaltung|1/2\s*m\s*v\^?2|Gm\s*S|2Gm", s)
     has_65_days = _has(r"64[.,]?\d*\s*Tag|65\s*Tag|0[.,]17[67]\s*(?:a|Jahr)", s)
 
     if used_kepler:
         scores["ROC_e1"] = 1.0 if _has(r"Ellipse|Exzentrizität|Perihel", s) else 0.5
         scores["ROC_e2"] = 1.0
-        scores["ROC_e3"] = 0.5 if _has(r"r_?E?\s*/\s*2|0[.,]5\s*\*?\s*r|7[.,]5\s*\*\s*10\^?\{?10\}?", s) else 0.0
-        scores["ROC_e4"] = 0.5 if _has(r"T\s*/\s*2|Hälfte|halbe\s*Umlauf", s) else 0.0
+        scores["ROC_e3"] = 0.5 if _has(r"r_?E?\s*/\s*2|0[.,]5\s*\*?\s*r|7[.,]5\s*\*\s*10\^?\{?10\}?|a\s*=\s*2\s*r", s) else 0.0
+        scores["ROC_e4"] = 0.5 if _has(r"T\s*/\s*2|Hälfte|halbe\s*Umlauf|t\s*=\s*2\s*T", s) else 0.0
         scores["ROC_e5"] = 1.0 if has_65_days else 0.0
     elif used_energy_int:
         scores["ROC_e1"] = 1.0
         scores["ROC_e2"] = 0.5
         scores["ROC_e3"] = 0.5
-        scores["ROC_e4"] = 0.5 if has_65_days else 0.0
+        scores["ROC_e4"] = 1.0 if has_65_days else 0.0
         scores["ROC_e5"] = 1.0 if has_65_days else 0.0
         if not has_65_days:
             errors.append("ROC_SKIPPED_RADIAL_INTEGRATION")
@@ -410,7 +419,7 @@ def _grade_ins(text: str) -> tuple[dict[str, float], list[str], str]:
         errors.append("INS_UNJUSTIFIED_APPROX_OR_RELATIVE_COLLAPSE")
 
     # INS_5 (0.5): insect speed v_I ~ 5.2 - 5.4 m/s or 19 km/h
-    has_vi = _has(r"v_?\{?(?:I|i|Insekt)\}?[^.\n]{0,30}(?:5[.,]2\d|5[.,]3\d?|19[.,]?\d*\s*km/h)", s)
+    has_vi = _has(r"v\s*(?:=?\s*)?\{?(?:I|i|Insekt)\}?[^.\n]{0,30}(?:5[.,][234]\d*|19[.,]?\d*\s*km/h)", s)
     scores["INS_5"] = 0.5 if has_vi else 0.0
 
     # INS_6 (0.5): approach speed ~ 1.65 - 1.75 m/s or ~ 6 km/h

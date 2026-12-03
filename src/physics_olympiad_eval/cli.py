@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+from pypdf import PdfWriter
 
 from .config import REPO_ROOT, load_paper_benchmarks, load_study_config
 from .grader import grade_all_solutions, graded_to_dicts
@@ -76,17 +77,28 @@ def run_pipeline(
     temporal_df = compute_temporal_variability(scores_df)
     temporal_df.to_csv(tables_dir / "temporal_variability_part_b.csv", index=False)
 
-    # 5. Generate publication figures
-    plot_exam_distributions(
-        simulated,
-        figures_dir / "fig3_exam_distributions.png",
-        human_benchmark=human_ref,
-        max_points=cfg.max_total_points,
-    )
-    plot_problem_boxplots(scores_df, figures_dir / "fig4_problem_boxplots.png")
-    plot_cohens_d_heatmap(pairwise_df, figures_dir / "fig_cohens_d_heatmap.png")
-    plot_temporal_variability(scores_df, figures_dir / "fig_temporal_variability.png")
-    plot_error_taxonomy(scores_df, figures_dir / "fig_error_taxonomy.png")
+    # 5. Generate publication figures (PNG + vector PDFs + combined multi-page PDF)
+    pdf_paths = []
+    for ext in ("png", "pdf"):
+        p3 = plot_exam_distributions(
+            simulated,
+            figures_dir / f"fig3_exam_distributions.{ext}",
+            human_benchmark=human_ref,
+            max_points=cfg.max_total_points,
+        )
+        p4 = plot_problem_boxplots(scores_df, figures_dir / f"fig4_problem_boxplots.{ext}")
+        ph = plot_cohens_d_heatmap(pairwise_df, figures_dir / f"fig_cohens_d_heatmap.{ext}")
+        pt = plot_temporal_variability(scores_df, figures_dir / f"fig_temporal_variability.{ext}")
+        pe = plot_error_taxonomy(scores_df, figures_dir / f"fig_error_taxonomy.{ext}")
+        if ext == "pdf":
+            pdf_paths = [p3, p4, ph, pt, pe]
+
+    combined_pdf = figures_dir / "physics_olympiad_all_figures.pdf"
+    writer = PdfWriter()
+    for p in pdf_paths:
+        writer.append(str(p))
+    with combined_pdf.open("wb") as handle:
+        writer.write(handle)
 
     # 6. Write Markdown report
     write_reproduction_report(
