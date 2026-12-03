@@ -1,0 +1,95 @@
+study:
+  title: "Evaluating GPT- and reasoning-based large language models on Physics Olympiad problems"
+  doi: "10.1103/6fmx-bsnl"
+  osf_doi: "10.17605/OSF.IO/HBC3P"
+  max_total_points: 48.0
+  n_solutions_per_condition: 20
+  n_monte_carlo_samples: 100000
+  random_seed: 42
+  alpha: 0.05
+
+models:
+  gpt4o:
+    model_id: "gpt-4o-2024-08-06"
+    temperature: 0.7
+    prompting_conditions:
+      - "no_prompting"
+      - "general_prompting"
+      - "CoT_prompting"
+      - "few_shot_prompting"
+  o1_preview:
+    model_id: "o1-preview"
+    prompting_conditions:
+      - "GPT_o1"
+
+conditions:
+  - key: "no_prompting"
+    label: "No prompting (GPT-4o)"
+    model: "gpt-4o-2024-08-06"
+    file_ext: ".txt"
+  - key: "general_prompting"
+    label: "General prompting (GPT-4o)"
+    model: "gpt-4o-2024-08-06"
+    file_ext: ".txt"
+  - key: "CoT_prompting"
+    label: "CoT prompting (GPT-4o)"
+    model: "gpt-4o-2024-08-06"
+    file_ext: ".txt"
+  - key: "few_shot_prompting"
+    label: "Single-shot CoT prompting (GPT-4o)"
+    model: "gpt-4o-2024-08-06"
+    file_ext: ".txt"
+  - key: "GPT_o1"
+    label: "General prompting (o1-preview)"
+    model: "o1-preview"
+    file_ext: ".pdf"
+
+problems:
+  - id: "HEL"
+    name: "Helicopter on Mars"
+    german_folder: "Hubschrauber_auf_dem_Mars"
+    zip_name: "Helicopter_on_Mars.zip"
+    stage_year: "First stage, 2024"
+    max_points: 10.0
+    difficulty: 2.0
+    modified_for_text: false
+  - id: "ICE"
+    name: "Capsizing Iceberg"
+    german_folder: "Kippender_Eisberg"
+    zip_name: "Capsizing_Iceberg.zip"
+    stage_year: "First stage, 2022"
+    max_points: 10.0
+    difficulty: 2.0
+    modified_for_text: true
+  - id: "EXO"
+    name: "Fall on Exoplanet"
+    german_folder: "Fall_auf_Exoplanet"
+    zip_name: "Fall_on_Exoplanet.zip"
+    stage_year: "Second stage, 2022"
+    max_points: 5.0
+    difficulty: 1.0
+    modified_for_text: false
+  - id: "ROC"
+    name: "Rocket Launches and Satellites"
+    german_folder: "Raketenstarts_und_Satelliten"
+    zip_name: "Rocket_Launches_and_Satellites.zip"
+    stage_year: "Second stage, 2023"
+    max_points: 14.0
+    difficulty: 3.0
+    modified_for_text: true
+  - id: "INS"
+    name: "Insect Hunting"
+    german_folder: "Insektenverfolgung"
+    zip_name: "Insect_Hunting.zip"
+    stage_year: "Third stage, 2023"
+    max_points: 5.0
+    difficulty: 2.5
+    modified_for_text: false
+  - id: "SLE"
+    name: "Sled Pulling"
+    german_folder: "Schlittenziehen"
+    zip_name: "Sled_Pulling.zip"
+    stage_year: "Fourth stage, 2024"
+    max_points: 4.0
+    difficulty: 1.5
+    modified_for_text: false

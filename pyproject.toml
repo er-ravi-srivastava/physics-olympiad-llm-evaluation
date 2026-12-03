@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-olympiad-llm-evaluation"
+version = "1.0.0"
+description = "Reproducible evaluation pipeline for GPT-4o and o1-preview on German Physics Olympiad mechanics problems (Tschisgale et al., PRPER 2025)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Ravi Srivastava" }
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.11.0",
+  "pandas>=2.1.0",
+  "matplotlib>=3.8.0",
+  "pypdf>=4.0.0",
+  "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+openai = ["openai>=1.50.0"]
+
+[project.scripts]
+physics-olympiad-eval = "physics_olympiad_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

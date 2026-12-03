@@ -1,0 +1,104 @@
+{
+  "citation": "Tschisgale, P., Maus, H., Kieser, F., Kroehs, B., Petersen, S., & Wulff, P. (2025). Phys. Rev. Phys. Educ. Res. 21, 020115.",
+  "doi": "10.1103/6fmx-bsnl",
+  "note": "Published reference values from the paper for validation against automated rubric grading of the OSF dataset. Human participant raw scores are not included in OSF HBC3P.",
+  "fig3_exam_distributions": {
+    "max_points": 48.0,
+    "n_monte_carlo": 100000,
+    "conditions": {
+      "Physics Olympiad participants": {"mean": 25.2, "std": 6.0},
+      "no_prompting": {"label": "No prompting (GPT-4o)", "mean": 29.3, "std": 2.7},
+      "general_prompting": {"label": "General prompting (GPT-4o)", "mean": 31.1, "std": 2.6},
+      "CoT_prompting": {"label": "CoT prompting (GPT-4o)", "mean": 30.8, "std": 2.9},
+      "few_shot_prompting": {"label": "Single-shot CoT prompting (GPT-4o)", "mean": 30.8, "std": 2.7},
+      "GPT_o1": {"label": "General prompting (o1-preview)", "mean": 35.6, "std": 2.2}
+    }
+  },
+  "table2_cohens_d": {
+    "Physics Olympiad participants": {
+      "no_prompting": 0.87,
+      "general_prompting": 1.25,
+      "CoT_prompting": 1.17,
+      "few_shot_prompting": 1.19,
+      "GPT_o1": 2.28
+    },
+    "no_prompting": {
+      "general_prompting": 0.65,
+      "CoT_prompting": 0.52,
+      "few_shot_prompting": 0.54,
+      "GPT_o1": 2.57
+    },
+    "general_prompting": {
+      "CoT_prompting": 0.10,
+      "few_shot_prompting": 0.10,
+      "GPT_o1": 1.88
+    },
+    "CoT_prompting": {
+      "few_shot_prompting": 0.00,
+      "GPT_o1": 1.87
+    },
+    "few_shot_prompting": {
+      "GPT_o1": 1.96
+    }
+  },
+  "interrater_mad_relative": {
+    "HEL": 0.152,
+    "ICE": 0.062,
+    "EXO": 0.060,
+    "ROC": 0.121,
+    "INS": 0.050,
+    "SLE": 0.045
+  },
+  "table3_mann_whitney_p": {
+    "HEL": {
+      "human_vs": {"no_prompting": 0.48, "general_prompting": 0.88, "CoT_prompting": 0.73, "few_shot_prompting": 0.54, "GPT_o1": 0.03},
+      "no_vs": {"general_prompting": 0.40, "CoT_prompting": 0.13, "few_shot_prompting": 0.98, "GPT_o1": 0.009},
+      "gen_vs": {"CoT_prompting": 0.26, "few_shot_prompting": 0.44, "GPT_o1": 0.009},
+      "cot_vs": {"few_shot_prompting": 0.12, "GPT_o1": 0.009},
+      "few_vs": {"GPT_o1": 0.009}
+    },
+    "ICE": {
+      "human_vs": {"no_prompting": 0.13, "general_prompting": 0.30, "CoT_prompting": 0.47, "few_shot_prompting": 0.20, "GPT_o1": 0.009},
+      "no_vs": {"general_prompting": 0.35, "CoT_prompting": 0.21, "few_shot_prompting": 0.81, "GPT_o1": 0.009},
+      "gen_vs": {"CoT_prompting": 0.67, "few_shot_prompting": 0.54, "GPT_o1": 0.009},
+      "cot_vs": {"few_shot_prompting": 0.33, "GPT_o1": 0.009},
+      "few_vs": {"GPT_o1": 0.009}
+    },
+    "EXO": {
+      "human_vs": {"no_prompting": 0.01, "general_prompting": 0.02, "CoT_prompting": 0.009, "few_shot_prompting": 0.04, "GPT_o1": 0.009},
+      "no_vs": {"general_prompting": 0.77, "CoT_prompting": 0.74, "few_shot_prompting": 0.42, "GPT_o1": 0.17},
+      "gen_vs": {"CoT_prompting": 0.52, "few_shot_prompting": 0.59, "GPT_o1": 0.09},
+      "cot_vs": {"few_shot_prompting": 0.27, "GPT_o1": 0.31},
+      "few_vs": {"GPT_o1": 0.04}
+    },
+    "ROC": {
+      "human_vs": {"no_prompting": 0.009, "general_prompting": 0.009, "CoT_prompting": 0.009, "few_shot_prompting": 0.009, "GPT_o1": 0.009},
+      "no_vs": {"general_prompting": 0.14, "CoT_prompting": 0.85, "few_shot_prompting": 0.009, "GPT_o1": 0.42},
+      "gen_vs": {"CoT_prompting": 0.07, "few_shot_prompting": 0.03, "GPT_o1": 0.42},
+      "cot_vs": {"few_shot_prompting": 0.009, "GPT_o1": 0.35},
+      "few_vs": {"GPT_o1": 0.01}
+    },
+    "INS": {
+      "human_vs": {"no_prompting": 0.09, "general_prompting": 0.10, "CoT_prompting": 0.10, "few_shot_prompting": 0.04, "GPT_o1": 0.37},
+      "no_vs": {"general_prompting": 0.86, "CoT_prompting": 0.58, "few_shot_prompting": 0.37, "GPT_o1": 0.68},
+      "gen_vs": {"CoT_prompting": 0.85, "few_shot_prompting": 0.39, "GPT_o1": 0.56},
+      "cot_vs": {"few_shot_prompting": 0.15, "GPT_o1": 0.57},
+      "few_vs": {"GPT_o1": 0.85}
+    },
+    "SLE": {
+      "human_vs": {"no_prompting": 0.009, "general_prompting": 0.009, "CoT_prompting": 0.009, "few_shot_prompting": 0.02, "GPT_o1": 0.009},
+      "no_vs": {"general_prompting": 0.97, "CoT_prompting": 0.21, "few_shot_prompting": 0.05, "GPT_o1": 0.08},
+      "gen_vs": {"CoT_prompting": 0.17, "few_shot_prompting": 0.03, "GPT_o1": 0.08},
+      "cot_vs": {"few_shot_prompting": 0.24, "GPT_o1": 0.009},
+      "few_vs": {"GPT_o1": 0.009}
+    }
+  },
+  "supplemental_part_b_temporal_p": {
+    "HEL": {"no_prompting": 0.23, "general_prompting": 0.11, "CoT_prompting": 0.08, "few_shot_prompting": 0.06, "GPT_o1": 0.37},
+    "ICE": {"no_prompting": 0.63, "general_prompting": 0.91, "CoT_prompting": 0.78, "few_shot_prompting": 0.68, "GPT_o1": 1.00},
+    "EXO": {"no_prompting": 0.94, "general_prompting": 0.04, "CoT_prompting": 0.84, "few_shot_prompting": 0.52, "GPT_o1": 0.40},
+    "ROC": {"no_prompting": 0.009, "general_prompting": 0.03, "CoT_prompting": 0.01, "few_shot_prompting": 0.009, "GPT_o1": 0.61},
+    "INS": {"no_prompting": 0.12, "general_prompting": 0.97, "CoT_prompting": 0.17, "few_shot_prompting": 0.54, "GPT_o1": 0.67},
+    "SLE": {"no_prompting": 0.08, "general_prompting": 0.58, "CoT_prompting": 0.79, "few_shot_prompting": 0.02, "GPT_o1": 1.00}
+  }
+}

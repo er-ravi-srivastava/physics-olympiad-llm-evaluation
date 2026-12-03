@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Physics Olympiad LLM Evaluation: Reproduction of Tschisgale et al. (2025)"
+message: "If you use this software or reproduction pipeline, please cite both this repository and the original paper."
+type: software
+authors:
+  - family-names: Srivastava
+    given-names: Ravi
+repository-code: "https://github.com/er-ravi-srivastava/physics-olympiad-llm-evaluation"
+license: MIT
+references:
+  - type: article
+    title: "Evaluating GPT- and reasoning-based large language models on Physics Olympiad problems: Surpassing human performance and implications for educational assessment"
+    authors:
+      - family-names: Tschisgale
+        given-names: Paul
+      - family-names: Maus
+        given-names: Holger
+      - family-names: Kieser
+        given-names: Fabian
+      - family-names: Kroehs
+        given-names: Ben
+      - family-names: Petersen
+        given-names: Stefan
+      - family-names: Wulff
+        given-names: Peter
+    journal: "Physical Review Physics Education Research"
+    volume: 21
+    issue: 2
+    pages: "020115"
+    year: 2025
+    doi: "10.1103/6fmx-bsnl"
+  - type: dataset
+    title: "Evaluating GPT- and reasoning-based large language models on Physics Olympiad problems: Data"
+    authors:
+      - family-names: Tschisgale
+        given-names: Paul
+    year: 2025
+    doi: "10.17605/OSF.IO/HBC3P"

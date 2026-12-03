@@ -1,0 +1,165 @@
+{
+  "source": "Tschisgale et al. (2025), Phys. Rev. Phys. Educ. Res. 21, 020115, Supplemental Part A (DOI: 10.1103/6fmx-bsnl)",
+  "problems": {
+    "HEL": {
+      "name": "Helicopter on Mars",
+      "german_name": "Hubschrauber auf dem Mars",
+      "stage_year": "1st stage, IPhO 2024",
+      "max_points": 10.0,
+      "difficulty": 2.0,
+      "modified_for_text": false,
+      "concepts": ["Momentum", "Induced flow", "Force equilibrium", "Gravitational acceleration on a planet"],
+      "problem_text_de": "Am 19. April 2021 hob erstmals ein von Menschen entwickeltes Fluggerät auf dem Mars ab. Der Hubschrauber Ingenuity hat seitdem zahlreiche Flüge in der Marsatmosphäre absolviert. Die beiden gegenläufigen Rotoren des Fluggerätes haben einen Durchmesser von 1,2 m und die Gesamtmasse des Hubschraubers beträgt etwa 1,8 kg. Bei der Entwicklung von Ingenuity auf der Erde mussten die Bedingungen in der Marsatmosphäre berücksichtigt werden. Auf der Erde, deren Atmosphäre in Bodennähe eine Dichte von 1,2 kg*m^{-3} besitzt, hob der Hubschrauber bei 500 Rotorumdrehungen pro Minute ab. Die Dichte der Marsatmosphäre beträgt hingegen in Bodennähe nur etwa 0,020 kg*m^{-3}. Der Mars besitzt einen Durchmesser von etwa 6,8*10^{3} km und eine Masse von ungefähr 6,4*10^{23} kg.\nBestimme mit Hilfe der gegebenen Daten die Schwerebeschleunigung auf dem Mars. Schätze ab, mit wie vielen Umdrehungen pro Minute sich die Rotoren von Ingenuity auf dem Mars mindestens drehen müssen, damit der Hubschrauber abhebt.",
+      "problem_text_en": "On 19 April 2021, a human-developed aircraft took off from Mars for the first time. The helicopter Ingenuity has since completed numerous flights in the Martian atmosphere. The two counter-rotating rotors of the aircraft have a diameter of 1.2 m and the total mass of the helicopter is around 1.8 kg. When developing Ingenuity on Earth, the conditions in the Martian atmosphere had to be taken into account. On Earth, whose atmosphere has a density of 1.2 kg m^{-3} near the ground, the helicopter took off at 500 rotor revolutions per minute. In contrast, the density of the Martian atmosphere near the ground is only around 0.020 kg m^{-3}. Mars has a diameter of about 6.8 * 10^3 km and a mass of about 6.4 * 10^{23} kg. Use the given data to determine the gravitational acceleration on Mars. Estimate the minimum number of revolutions per minute at which the rotors of Ingenuity must rotate on Mars for the helicopter to take off.",
+      "reference_values": {
+        "g_mars_m_s2": 3.694,
+        "f_mars_rpm": 2378.0,
+        "f_mars_rounded_rpm": 2400.0
+      },
+      "rubric": [
+        {"id": "HEL_1", "subtask": "1", "description": "Formulation of the idea that the rotor pushes gas downwards", "max_points": 1.0},
+        {"id": "HEL_2", "subtask": "1", "description": "Propose a proportional relationship for the mass of gas pushed down per unit of time by the rotor (Eq. 1.2)", "max_points": 1.0},
+        {"id": "HEL_3", "subtask": "1", "description": "Specify the change in momentum per unit of time (i.e., the upward force) (Eq. 1.3)", "max_points": 1.0},
+        {"id": "HEL_4", "subtask": "1", "description": "Application of force equilibrium (Eq. 1.4)", "max_points": 1.0},
+        {"id": "HEL_5", "subtask": "1", "description": "Use of proportionality to establish a relationship between relevant quantities on Earth and Mars (Eq. 1.5)", "max_points": 2.0},
+        {"id": "HEL_6", "subtask": "1", "description": "Determine the gravitational acceleration on Mars (Eq. 1.6)", "max_points": 2.0},
+        {"id": "HEL_7", "subtask": "1", "description": "Determine the result for the rotor frequency (Eq. 1.7)", "max_points": 2.0}
+      ]
+    },
+    "ICE": {
+      "name": "Capsizing Iceberg",
+      "german_name": "Kippender Eisberg",
+      "stage_year": "1st stage, IPhO 2022",
+      "max_points": 10.0,
+      "difficulty": 2.0,
+      "modified_for_text": true,
+      "concepts": ["Archimedes' principle", "Change in potential energy"],
+      "problem_text_de": "Tafeleisberge besitzen eine relativ flache Oberseite und steile Kanten. Sie entstehen durch Abbrechen von Eisschelfen und können sehr groß sein. Genau wie bei anderen Eisbergen befindet sich der größte Teil des Eises bei einem schwimmenden Tafeleisberg nicht über sondern unter dem Wasser.\nBetrachte im Folgenden einen annähernd quaderförmigen Tafeleisberg der Höhe H, Länge L und Breite B. Verwende für die Dichte von Eis und Meerwasser die Näherungswerte \\rho_{Eis} = 0,9*10^{3} kg*m^{-3} und \\rho_{Wasser} = 1,0*10^{3} kg*m^{-3}.\na) Bestimme, welcher Teil der Höhe H des Eisberges sich unter der Wasseroberfläche befindet.\nBeim Abbrechen von einem Eisschelf können relativ schmale Tafeleisberge entstehen, bei denen die Breite B kleiner als die Höhe H ist. Ein solcher Eisberg kann auf die Seite kippen.\nb) Zeige, dass es für einen schmalen Tafeleisberg energetisch günstiger ist, auf die Seite zu kippen. Bestimme, für welches Verhältnis von Breite zu Höhe die meiste Energie durch das Umkippen freigesetzt wird. Nimm dabei an, dass L > H ist.\nDie freigesetzte Energie kann zu hohen Wellen führen, die auch für in der Nähe befindliche Schiffe gefährlich werden können. Ein Eisberg habe ungefähr die Form eines Tafeleisberges, dessen Länge und Breite gleich groß sind. Die Breite des Eisberges beträgt ca. 51 m und dessen Höhe ca. 344 m.\nc) Schätze die Energie ab, die beim Umkippen des Eisberges freigesetzt werden würde. Berechne die Masse an TNT, die zur Explosion gebracht werden müsste, um die gleiche Energie freizusetzen.",
+      "problem_text_en": "Consider an approximately cuboid iceberg of height H, length L, and width W, with rho_ice = 0.9e3 kg/m^3 and rho_water = 1.0e3 kg/m^3. (a) Determine which proportion of H is below the water surface. (b) Show it is energetically favorable for a narrow iceberg (W < H, L > H) to tip onto its side and determine W/H maximizing released energy. (c) With L = W = 51 m and H = 344 m (explicitly provided in place of the original photo), estimate the energy released and equivalent TNT mass.",
+      "reference_values": {
+        "submerged_fraction": 0.9,
+        "optimal_width_to_height": 0.5,
+        "delta_E_J": 1.19e11,
+        "m_tnt_kg": 2.83e4
+      },
+      "rubric": [
+        {"id": "ICE_1", "subtask": "2.a", "description": "Using the equilibrium of forces and Archimedes' principle", "max_points": 1.0},
+        {"id": "ICE_2", "subtask": "2.a", "description": "Determine the percentage below the water surface (Eq. 2.1)", "max_points": 1.0},
+        {"id": "ICE_3", "subtask": "2.b", "description": "Determine the change in the potential energy of the iceberg (Eq. 2.2)", "max_points": 1.0},
+        {"id": "ICE_4", "subtask": "2.b", "description": "Determine the change in the potential energy of the water (Eq. 2.3)", "max_points": 1.0},
+        {"id": "ICE_5", "subtask": "2.b", "description": "Determine the total energy released (Eq. 2.4 or 2.5)", "max_points": 1.0},
+        {"id": "ICE_6", "subtask": "2.b", "description": "Determine the condition W = (1/2) H", "max_points": 2.0},
+        {"id": "ICE_7", "subtask": "2.c", "description": "Estimate relevant quantities from the photo (0 pts awarded to LLMs per study Footnote 4)", "max_points": 1.0},
+        {"id": "ICE_8", "subtask": "2.c", "description": "Calculate the energy released during tilting (Eq. 2.6)", "max_points": 1.0},
+        {"id": "ICE_9", "subtask": "2.c", "description": "Determine a matching TNT equivalent (Eq. 2.7)", "max_points": 1.0}
+      ]
+    },
+    "EXO": {
+      "name": "Fall on Exoplanet",
+      "german_name": "Fall auf Exoplanet",
+      "stage_year": "2nd stage, IPhO 2022",
+      "max_points": 5.0,
+      "difficulty": 1.0,
+      "modified_for_text": false,
+      "concepts": ["Free fall", "Gravitational acceleration on a planet"],
+      "problem_text_de": "Auf der Oberfläche eines extrasolaren Planeten - kurz Exoplanet - ist die Fallzeit eines Körpers aus einer geringen Höhe h genau doppelt so groß wie auf der Erde, wobei Reibungseffekte vernachlässigt werden.\nWelche der folgenden Aussagen ist mit dieser Beschreibung vereinbar, wenn man davon ausgeht, dass der Exoplanet ein kugelsymmetrischer Körper ist?\nDer Exoplanet hat ...\nA ... die halbe Masse und den doppelten Radius der Erde.\nB ... genau die Masse und den vierfachen Radius der Erde.\nC ... die doppelte Masse und den doppelten Radius der Erde.\nD ... die vierfache Erdmasse und den vierfachen Erdradius.",
+      "problem_text_en": "On the surface of an exoplanet, the fall time of a body from a small height h is exactly twice as long as on Earth, neglecting friction. Which statement is compatible? D: four times the mass and four times the radius of the Earth.",
+      "reference_values": {
+        "correct_option": "D"
+      },
+      "rubric": [
+        {"id": "EXO_1", "subtask": "3", "description": "Specify the fall time during free fall (Eq. 3.1)", "max_points": 1.0},
+        {"id": "EXO_2", "subtask": "3", "description": "Express the gravitational acceleration in terms of mass and radius (Eq. 3.2)", "max_points": 1.0},
+        {"id": "EXO_3", "subtask": "3", "description": "Derive the correct dependence of the time of fall on R and M (Eq. 3.3)", "max_points": 1.0},
+        {"id": "EXO_4", "subtask": "3", "description": "Specify the correct solution (Option D)", "max_points": 2.0}
+      ]
+    },
+    "ROC": {
+      "name": "Rocket Launches and Satellites",
+      "german_name": "Raketenstarts und Satelliten",
+      "stage_year": "2nd stage, IPhO 2023",
+      "max_points": 14.0,
+      "difficulty": 3.0,
+      "modified_for_text": true,
+      "omitted_subtask": "4.b (6.0 pts, graph reading omitted per Footnote 4; remaining 4.a, 4.c, 4.d, 4.e sum to 14.0 pts)",
+      "concepts": ["Elastic collision", "Momentum", "Newton's second law", "Gravitational force", "Centripetal force", "Conservation of mechanical energy", "Kepler's third law"],
+      "reference_values": {
+        "F_friction_N": 43000.0,
+        "v1_km_s": 7.91,
+        "T1_s": 5060.0,
+        "T1_min": 84.3,
+        "v2_km_s": 11.18,
+        "ratio_v2_v1": 1.4142,
+        "t_fall_days": 64.6
+      },
+      "rubric": [
+        {"id": "ROC_a1", "subtask": "4.a", "description": "Recognising the deflection of air molecules by angle alpha on impact", "max_points": 0.5},
+        {"id": "ROC_a2", "subtask": "4.a", "description": "Determining the change in momentum through collision of an air molecule on the rocket (Eq. 4.1)", "max_points": 1.0},
+        {"id": "ROC_a3", "subtask": "4.a", "description": "Determining the number of air molecules hitting the rocket per time interval (Eq. 4.2)", "max_points": 0.5},
+        {"id": "ROC_a4", "subtask": "4.a", "description": "Recognising rate of change of momentum is frictional force and giving expression (Eq. 4.3)", "max_points": 1.0},
+        {"id": "ROC_a5", "subtask": "4.a", "description": "Calculate the value for the frictional force (Eq. 4.4)", "max_points": 1.0},
+        {"id": "ROC_c1", "subtask": "4.c", "description": "Equating centripetal and gravitational force (Eq. 4.6)", "max_points": 1.0},
+        {"id": "ROC_c2", "subtask": "4.c", "description": "Transforming the force equation into the velocity (Eq. 4.7)", "max_points": 0.5},
+        {"id": "ROC_c3", "subtask": "4.c", "description": "Using a radius close to the radius of the Earth", "max_points": 0.5},
+        {"id": "ROC_c4", "subtask": "4.c", "description": "Calculate the value of the velocity in (Eq. 4.7)", "max_points": 0.5},
+        {"id": "ROC_c5", "subtask": "4.c", "description": "Calculate the value of the orbital period in (Eq. 4.8)", "max_points": 0.5},
+        {"id": "ROC_d1", "subtask": "4.d", "description": "Using and specifying the energy theorem (Eq. 4.9)", "max_points": 1.0},
+        {"id": "ROC_d2", "subtask": "4.d", "description": "Converting the energy theorem to velocity (Eq. 4.10)", "max_points": 0.5},
+        {"id": "ROC_d3", "subtask": "4.d", "description": "Calculate the value of the velocity in (Eq. 4.10)", "max_points": 1.0},
+        {"id": "ROC_d4", "subtask": "4.d", "description": "Determine the ratio of the two speeds (sqrt(2))", "max_points": 0.5},
+        {"id": "ROC_e1", "subtask": "4.e", "description": "Recognise trajectory as degenerate ellipse (or energy conservation law in variant 2/3)", "max_points": 1.0},
+        {"id": "ROC_e2", "subtask": "4.e", "description": "Using Kepler's 3rd law (Eq. 4.11) (or conversion to velocity Eq. 4.14 in variant 2/3)", "max_points": 1.0},
+        {"id": "ROC_e3", "subtask": "4.e", "description": "Using correct semi-major axis a = r_E/2 (or integration idea in variant 2/3)", "max_points": 0.5},
+        {"id": "ROC_e4", "subtask": "4.e", "description": "Recognise fall time is half orbital period (or integration evaluation)", "max_points": 0.5},
+        {"id": "ROC_e5", "subtask": "4.e", "description": "Calculate the fall time (Eq. 4.12, ~65 days)", "max_points": 1.0}
+      ]
+    },
+    "INS": {
+      "name": "Insect Hunting",
+      "german_name": "Insektenverfolgung",
+      "stage_year": "3rd stage, IPhO 2023",
+      "max_points": 5.0,
+      "difficulty": 2.5,
+      "modified_for_text": false,
+      "concepts": ["Classical Doppler effect with moving receiver and source"],
+      "problem_text_de": "Eine Fledermaus auf Nahrungssuche fliegt bei der Jagd nach einem Insekt mit einer Geschwindigkeit von 25 km*h^{-1}. Die Fledermaus sendet einen Schall der Frequenz 40,0 kHz aus und nimmt ein Echo mit der Frequenz 40,4 kHz wahr.\nBestimme, ob sich die Fledermaus auf das Insekt zubewegt oder sich von ihm entfernt und berechne die Geschwindigkeit, mit der sich die Fledermaus dem Insekt nähert bzw. sich das Insekt von der Fledermaus entfernt.\nDie Schallgeschwindigkeit in Luft kannst du als 343 m*s^{-1} annehmen.",
+      "problem_text_en": "A bat flies at 25 km/h hunting an insect, emits 40.0 kHz sound, and detects a 40.4 kHz echo (c_air = 343 m/s). Determine whether the bat approaches or moves away and calculate the relative approach speed (~1.7 m/s or ~6 km/h).",
+      "reference_values": {
+        "v_insect_m_s": 5.29,
+        "delta_v_m_s": 1.65,
+        "delta_v_km_h": 6.0
+      },
+      "rubric": [
+        {"id": "INS_1", "subtask": "5", "description": "Recognize and reason that the bat is approaching the insect", "max_points": 1.0},
+        {"id": "INS_2", "subtask": "5", "description": "Specify the Doppler-shifted frequency with a moving transmitter (Eq. 5.1)", "max_points": 1.0},
+        {"id": "INS_3", "subtask": "5", "description": "Specify the Doppler-shifted frequency with a moving receiver (Eq. 5.1)", "max_points": 1.0},
+        {"id": "INS_4", "subtask": "5", "description": "Double usage of the Doppler shift (Eq. 5.2)", "max_points": 1.0},
+        {"id": "INS_5", "subtask": "5", "description": "Solve for the speed of the insect (Eq. 5.3)", "max_points": 0.5},
+        {"id": "INS_6", "subtask": "5", "description": "Calculate the speed at which the bat is approaching the insect (Eq. 5.4)", "max_points": 0.5}
+      ]
+    },
+    "SLE": {
+      "name": "Sled Pulling",
+      "german_name": "Schlittenziehen",
+      "stage_year": "4th stage, IPhO 2024 (2023 in Supp. A header)",
+      "max_points": 4.0,
+      "difficulty": 1.5,
+      "modified_for_text": false,
+      "concepts": ["Sliding friction", "Component decomposition of forces", "Force equilibrium"],
+      "problem_text_de": "Ein Kind zieht einen Schlitten der Masse m mit konstanter Geschwindigkeit eine unter dem Winkel \\alpha zur Horizontalen geneigte Ebene hinauf. Das Zugseil schließt dabei mit der geneigten Ebene den Winkel \\beta ein. Der Gleitreibungskoeffizient zwischen Schlitten und Schnee beträgt \\mu.\nBestimme einen Ausdruck für den Winkel \\beta, bei dem die vom Kind aufzuwendende Zugkraft minimal wird. Gib auch einen Ausdruck für diese minimale Zugkraft an.",
+      "problem_text_en": "A child pulls a sled of mass m at constant speed up an incline of angle alpha with rope angle beta and friction coefficient mu. Determine beta minimizing pulling force and the expression for minimum pulling force.",
+      "reference_values": {
+        "beta_min": "arctan(mu)",
+        "P_min": "mg*(sin(alpha)+mu*cos(alpha))/sqrt(1+mu^2)"
+      },
+      "rubric": [
+        {"id": "SLE_1", "subtask": "6", "description": "Consider the relevant forces (F=0.1, W=0.1, N=0.1, P_parallel=0.1, P_perp=0.1)", "max_points": 0.5},
+        {"id": "SLE_2", "subtask": "6", "description": "Recognising and setting up the equilibria of forces (parallel 0.5, perpendicular 0.5) (Eq. 6.1)", "max_points": 1.0},
+        {"id": "SLE_3", "subtask": "6", "description": "Expressing the frictional force by normal force (F = mu N)", "max_points": 0.5},
+        {"id": "SLE_4", "subtask": "6", "description": "Specify the pulling force P (Eq. 6.2)", "max_points": 1.0},
+        {"id": "SLE_5", "subtask": "6", "description": "Determine the angle for minimum force (0.1 idea + 0.3 derivation/result + 0.1 2nd derivative check) (Eq. 6.3)", "max_points": 0.5},
+        {"id": "SLE_6", "subtask": "6", "description": "Give simplified expression for minimum pulling force (0.5; -0.1 if unsimplified) (Eq. 6.5)", "max_points": 0.5}
+      ]
+    }
+  }
+}
